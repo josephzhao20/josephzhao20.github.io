@@ -1,0 +1,42 @@
+// Motion for the personal site. Without this file the page still renders flat and readable.
+(() => {
+  document.documentElement.classList.add('ready'); // tells the inline safety net in index.html that motion loaded
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp01 = v => Math.min(1, Math.max(0, v));
+
+  // Hero: words blur in one after another.
+  const hero = document.querySelector('.hero');
+  hero.querySelectorAll('.w').forEach((w, i) => { w.style.transitionDelay = `${i * 90}ms`; });
+  requestAnimationFrame(() => setTimeout(() => hero.classList.add('play'), 60));
+
+  // Top bar turns solid once the hero is scrolled past a little.
+  const bar = document.querySelector('.topbar');
+
+  // Scenes: --p is 0 when a scene's top reaches the bottom of the viewport, and 1 when the stage
+  // has finished pinning. --c fades the caption in over the last part of the tilt-up.
+  const scenes = [...document.querySelectorAll('.scene')];
+  function update() {
+    const vh = innerHeight;
+    bar.classList.toggle('solid', scrollY > 40);
+    if (reduce) return;
+    for (const s of scenes) {
+      const r = s.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 1.5) continue;          // off screen: skip the work
+      const p = clamp01((vh - r.top) / (r.height));              // 0 → 1 across the stage
+      s.style.setProperty('--p', p.toFixed(4));
+      s.style.setProperty('--c', clamp01((p - .5) / .12).toFixed(3));
+    }
+  }
+  let queued = false;
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+
+  // Reveal-on-scroll for the tools strip, About and footer.
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 80}ms`; io.observe(el); });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
