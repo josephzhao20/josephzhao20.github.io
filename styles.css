@@ -23,7 +23,7 @@ img { display: block; max-width: 100%; height: auto; }
 .topbar.solid { background: #050506cc; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
 .brand { font-weight: 700; letter-spacing: -.02em; text-decoration: none; min-height: 44px; display: flex; align-items: center; }
 .topbar nav { display: flex; gap: 4px; }
-.topbar nav a { font-size: 14px; color: var(--muted); text-decoration: none; padding: 0 12px; min-height: 44px; display: flex; align-items: center; border-radius: 8px; transition: color .2s; }
+.topbar nav a { gap: .35em; font-size: 14px; color: var(--muted); text-decoration: none; padding: 0 12px; min-height: 44px; display: flex; align-items: center; border-radius: 8px; transition: color .2s; }
 .topbar nav a:hover { color: var(--fg); }
 
 /* hero */
