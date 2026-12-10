@@ -21,17 +21,21 @@
     const vh = innerHeight;
     if (bar) bar.classList.toggle('solid', scrollY > 40);
     if (reduce) return;
-    for (const s of scenes) {
-      const r = s.getBoundingClientRect();
-      if (r.bottom < -vh || r.top > vh * 1.5) continue;          // off screen: skip the work
+    const rects = scenes.map(s => s.getBoundingClientRect());   // read everything first, then write
+    scenes.forEach((s, i) => {
+      const r = rects[i];
+      if (r.bottom < -vh || r.top > vh * 1.5) return;            // off screen: skip the work
       const p = clamp01((vh - r.top) / (r.height));              // 0 → 1 across the stage
+      const c = clamp01((p - .5) / .12);
       s.style.setProperty('--p', p.toFixed(4));
-      s.style.setProperty('--c', clamp01((p - .5) / .12).toFixed(3));
-    }
+      s.style.setProperty('--c', c.toFixed(3));
+      s.classList.toggle('cap-hidden', c < 0.05);
+    });
   }
   let queued = false;
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } }, { passive: true });
-  addEventListener('resize', update);
+  const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } };
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
   update();
 
   // Reveal-on-scroll for the tools strip, About and footer.
