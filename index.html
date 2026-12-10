@@ -12,10 +12,10 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:," />
-<meta name="theme-color" content="#050506" />
+<meta name="theme-color" content="#FBF6EE" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" />
 <link rel="stylesheet" href="styles.css" />
 <script>document.documentElement.className = 'js'; setTimeout(function () { var h = document.documentElement; if (!h.classList.contains('ready')) h.className = 'no-js'; }, 3000);</script>
 </head>
@@ -26,129 +26,128 @@
   <a class="brand" href="#top">Joseph Zhao</a>
   <nav aria-label="Main">
     <a href="#projects">Projects</a>
+    <a href="#tools">Tools</a>
     <a href="#about">About</a>
   </nav>
 </header>
 
 <main>
-  <section class="hero" id="top">
-    <p class="kicker">Joseph Zhao · makes things on the internet</p>
-    <h1 class="hero-title">
-      <span class="w">Things</span> <span class="w">I</span> <span class="w">built</span> <span class="w">for</span>
-      <span class="w">the</span> <span class="w">stuff</span> <span class="w">I</span>
-      <span class="w"><em class="grad">actually</em></span> <span class="w">care</span> <span class="w">about.</span>
-    </h1>
-    <p class="hero-sub">A bowling league, a softball team, a hunting series, a room full of teachers. Here's what I made for them.</p>
-    <a class="cue" href="#projects">Scroll <span aria-hidden="true">↓</span></a>
+  <section class="hero wrap" id="top">
+    <div class="collage reveal" aria-hidden="true">
+      <img class="c1" src="img/hunt.jpg" width="1440" height="900" alt="More 2 the Hunt storefront" />
+      <img class="c2" src="img/pinsight.jpg" width="1440" height="900" loading="lazy" alt="PinSight score tracker" />
+      <img class="c3" src="img/sorter.jpg" width="1440" height="900" loading="lazy" alt="Super Student Sorter" />
+    </div>
+    <div class="hero-text">
+      <p class="kicker reveal">Joseph Zhao · makes things on the internet</p>
+      <h1 class="reveal">Things I built for the stuff I <em>actually</em> care about.</h1>
+      <p class="hero-sub reveal">A bowling league, a softball team, a hunting series, a room full of teachers. Here's what I made for them.</p>
+      <ul class="stats reveal">
+        <li><strong>7</strong> <span>projects</span></li>
+        <li><strong>3</strong> <span>little tools</span></li>
+        <li><strong>2</strong> <span>client sites</span></li>
+      </ul>
+    </div>
   </section>
 
-  <section id="projects" aria-label="Projects">
-    <article class="scene" id="scene-hunt" style="--tint:#F59E0B">
-      <div class="scene-stage">
-        <figure class="shot"><img src="img/hunt.jpg" width="1440" height="900" alt="More 2 the Hunt storefront home page" /></figure>
-        <div class="cap">
-          <span class="num">01 / 07</span>
-          <h2>More 2 the Hunt</h2>
-          <p>An online store for a bowhunting video series, so fans can buy the gear they see on the show.</p>
-          <ul class="tags"><li>Storefront</li><li>Next.js</li><li>Shopify</li></ul>
-          <a class="visit" href="https://shop.more2thehunt.com" target="_blank" rel="noopener">Visit the shop <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
-        </div>
+  <section class="projects wrap" id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h" class="section-title reveal">Projects</h2>
+
+    <article class="project reveal" id="project-hunt">
+      <figure class="frame"><img src="img/hunt.jpg" width="1440" height="900" loading="lazy" alt="More 2 the Hunt storefront home page" /></figure>
+      <div class="project-text">
+        <span class="num">01</span>
+        <h3>More 2 the Hunt</h3>
+        <p>An online store for a bowhunting video series, so fans can buy the gear they see on the show.</p>
+        <ul class="tags"><li>Storefront</li><li>Next.js</li><li>Shopify</li></ul>
+        <a class="visit" href="https://shop.more2thehunt.com" target="_blank" rel="noopener">Visit the shop <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
       </div>
     </article>
 
-    <article class="scene" id="scene-pinsight" style="--tint:#E5484D">
-      <div class="scene-stage">
-        <figure class="shot"><img src="img/pinsight.jpg" width="1440" height="900" loading="lazy" alt="PinSight bowling score and stats tracker" /></figure>
-        <div class="cap">
-          <span class="num">02 / 07</span>
-          <h2>PinSight</h2>
-          <p>My bowling league's scores and stats, frame by frame. It started as a no-code app in 2024 and I rebuilt it from scratch.</p>
-          <ul class="tags"><li>Bowling</li><li>Next.js</li><li>TypeScript</li></ul>
-          <a class="visit" href="https://bowls-zeta.vercel.app" target="_blank" rel="noopener">Open PinSight <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
-        </div>
+    <article class="project reveal" id="project-pinsight">
+      <figure class="frame"><img src="img/pinsight.jpg" width="1440" height="900" loading="lazy" alt="PinSight bowling score and stats tracker" /></figure>
+      <div class="project-text">
+        <span class="num">02</span>
+        <h3>PinSight</h3>
+        <p>My bowling league's scores and stats, frame by frame. It started as a no-code app in 2024 and I rebuilt it from scratch.</p>
+        <ul class="tags"><li>Bowling</li><li>Next.js</li><li>TypeScript</li></ul>
+        <a class="visit" href="https://bowls-zeta.vercel.app" target="_blank" rel="noopener">Open PinSight <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
       </div>
     </article>
 
-    <article class="scene" id="scene-innings" style="--tint:#22C55E">
-      <div class="scene-stage">
-        <figure class="shot"><img src="img/innings.jpg" width="1440" height="900" loading="lazy" alt="9 Innings Companion sign-in screen" /></figure>
-        <div class="cap">
-          <span class="num">03 / 07</span>
-          <h2>9 Innings Companion</h2>
-          <p>A companion app for my rec softball team: lineups, stats and everything we need on game day.</p>
-          <ul class="tags"><li>Softball</li><li>Next.js</li><li>TypeScript</li></ul>
-          <a class="visit" href="https://9-innings-bowls.vercel.app" target="_blank" rel="noopener">Open 9 Innings <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
-        </div>
+    <article class="project reveal" id="project-innings">
+      <figure class="frame"><img src="img/innings.jpg" width="1440" height="900" loading="lazy" alt="9 Innings Companion sign-in screen" /></figure>
+      <div class="project-text">
+        <span class="num">03</span>
+        <h3>9 Innings Companion</h3>
+        <p>A companion app for my rec softball team: lineups, stats and everything we need on game day.</p>
+        <ul class="tags"><li>Softball</li><li>Next.js</li><li>TypeScript</li></ul>
+        <a class="visit" href="https://9-innings-bowls.vercel.app" target="_blank" rel="noopener">Open 9 Innings <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
       </div>
     </article>
 
-    <article class="scene" id="scene-fantasy" style="--tint:#4C8DFF">
-      <div class="scene-stage">
-        <figure class="shot"><img src="img/fantasy.jpg" width="1440" height="900" loading="lazy" alt="Fantasy Friend sign-in screen" /></figure>
-        <div class="cap">
-          <span class="num">04 / 07</span>
-          <h2>Fantasy Friend</h2>
-          <p>A sidekick for fantasy football: help with draft picks and the weekly start-or-sit calls.</p>
-          <ul class="tags"><li>Fantasy football</li><li>Next.js</li><li>TypeScript</li></ul>
-          <a class="visit" href="https://fantasyfriend-eight.vercel.app" target="_blank" rel="noopener">Open Fantasy Friend <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
-        </div>
+    <article class="project reveal" id="project-fantasy">
+      <figure class="frame"><img src="img/fantasy.jpg" width="1440" height="900" loading="lazy" alt="Fantasy Friend sign-in screen" /></figure>
+      <div class="project-text">
+        <span class="num">04</span>
+        <h3>Fantasy Friend</h3>
+        <p>A sidekick for fantasy football: help with draft picks and the weekly start-or-sit calls.</p>
+        <ul class="tags"><li>Fantasy football</li><li>Next.js</li><li>TypeScript</li></ul>
+        <a class="visit" href="https://fantasyfriend-eight.vercel.app" target="_blank" rel="noopener">Open Fantasy Friend <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
       </div>
     </article>
 
-    <article class="scene" id="scene-sorter" style="--tint:#A78BFA">
-      <div class="scene-stage">
-        <figure class="shot"><img src="img/sorter.jpg" width="1440" height="900" loading="lazy" alt="Super Student Sorter grouping tool" /></figure>
-        <div class="cap">
-          <span class="num">05 / 07</span>
-          <h2>Super Student Sorter</h2>
-          <p>My old elementary school teachers spent hours sorting 50–70 kids into field-trip groups by preference. Now it takes minutes.</p>
-          <ul class="tags"><li>For teachers</li><li>JavaScript</li><li>Algorithms</li></ul>
-          <a class="visit" href="sorter/">Try the sorter <span aria-hidden="true">→</span></a>
-        </div>
+    <article class="project reveal" id="project-sorter">
+      <figure class="frame"><img src="img/sorter.jpg" width="1440" height="900" loading="lazy" alt="Super Student Sorter grouping tool" /></figure>
+      <div class="project-text">
+        <span class="num">05</span>
+        <h3>Super Student Sorter</h3>
+        <p>My old elementary school teachers spent hours sorting 50–70 kids into field-trip groups by preference. Now it takes minutes.</p>
+        <ul class="tags"><li>For teachers</li><li>JavaScript</li><li>Algorithms</li></ul>
+        <a class="visit" href="sorter/">Try the sorter <span aria-hidden="true">→</span></a>
       </div>
     </article>
 
-    <article class="scene" id="scene-charcounts" style="--tint:#EAB308">
-      <div class="scene-stage">
-        <figure class="shot"><img src="img/charcounts.jpg" width="1440" height="900" loading="lazy" alt="Character Counts Scholarship website" /></figure>
-        <div class="cap">
-          <span class="num">06 / 07</span>
-          <h2>Character Counts</h2>
-          <p>A new website for the Character Counts Scholarship, built for the people who run it.</p>
-          <ul class="tags"><li>Client site</li><li>Astro</li></ul>
-          <a class="visit" href="https://character-counts.vercel.app" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
-        </div>
+    <article class="project reveal" id="project-charcounts">
+      <figure class="frame"><img src="img/charcounts.jpg" width="1440" height="900" loading="lazy" alt="Character Counts Scholarship website" /></figure>
+      <div class="project-text">
+        <span class="num">06</span>
+        <h3>Character Counts</h3>
+        <p>A new website for the Character Counts Scholarship, built for the people who run it.</p>
+        <ul class="tags"><li>Client site</li><li>Astro</li></ul>
+        <a class="visit" href="https://character-counts.vercel.app" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
       </div>
     </article>
 
-    <article class="scene" id="scene-fsm" style="--tint:#22D3EE">
-      <div class="scene-stage">
-        <figure class="shot"><img src="img/fsm.jpg" width="1440" height="900" loading="lazy" alt="FSM sign-in screen" /></figure>
-        <div class="cap">
-          <span class="num">07 / 07</span>
-          <h2>FSM</h2>
-          <p>Job and inventory management for a field-service company: who's going where, and what's on the truck.</p>
-          <ul class="tags"><li>Client app</li><li>Next.js</li><li>TypeScript</li></ul>
-          <a class="visit" href="https://service-company-three.vercel.app" target="_blank" rel="noopener">Open FSM <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
-        </div>
+    <article class="project reveal" id="project-fsm">
+      <figure class="frame"><img src="img/fsm.jpg" width="1440" height="900" loading="lazy" alt="FSM sign-in screen" /></figure>
+      <div class="project-text">
+        <span class="num">07</span>
+        <h3>FSM</h3>
+        <p>Job and inventory management for a field-service company: who's going where, and what's on the truck.</p>
+        <ul class="tags"><li>Client app</li><li>Next.js</li><li>TypeScript</li></ul>
+        <a class="visit" href="https://service-company-three.vercel.app" target="_blank" rel="noopener">Open FSM <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
       </div>
     </article>
   </section>
 
   <section class="tools wrap" id="tools" aria-labelledby="tools-h">
-    <h2 id="tools-h" class="reveal">Little <em class="grad">tools</em></h2>
+    <h2 id="tools-h" class="section-title reveal">Little tools</h2>
     <div class="tool-grid">
       <a class="tool reveal" href="insta/">
+        <span class="num">01</span>
         <h3>Insta</h3>
         <p>See who isn't following you back, and who you've gained or lost over time.</p>
         <span class="go">Try it <span aria-hidden="true">→</span></span>
       </a>
       <div class="tool reveal">
+        <span class="num">02</span>
         <h3>Clipper</h3>
         <p>Turns raw footage from my softball games into highlight clips.</p>
         <span class="go muted">Python · runs locally</span>
       </div>
       <div class="tool reveal">
+        <span class="num">03</span>
         <h3>Game Night</h3>
         <p>Something for board-game nights with friends.</p>
         <span class="go muted">In progress</span>
@@ -156,10 +155,12 @@
     </div>
   </section>
 
-  <section class="about wrap" id="about" aria-labelledby="about-h">
-    <h2 id="about-h" class="reveal">About</h2>
-    <p class="reveal">I'm Joseph. I studied MIS at UT Austin, and most of what I build starts with something in my own life: my bowling league, my softball team, fantasy football with friends, or someone I know who needs a hand. Off the keyboard you'll find me playing table tennis (four-time intramural champ), fishing, or losing at board games.</p>
-    <p class="about-end reveal">I build things people <em class="grad">actually</em> use.</p>
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h" class="section-title reveal">About</h2>
+      <p class="reveal">I'm Joseph. I studied MIS at UT Austin, and most of what I build starts with something in my own life: my bowling league, my softball team, fantasy football with friends, or someone I know who needs a hand. Off the keyboard you'll find me playing table tennis (four-time intramural champ), fishing, or losing at board games.</p>
+      <p class="about-end reveal">I build things people <em>actually</em> use.</p>
+    </div>
   </section>
 </main>
 
