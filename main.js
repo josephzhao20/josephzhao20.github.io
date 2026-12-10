@@ -6,8 +6,10 @@
 
   // Hero: words blur in one after another.
   const hero = document.querySelector('.hero');
-  hero.querySelectorAll('.w').forEach((w, i) => { w.style.transitionDelay = `${i * 90}ms`; });
-  requestAnimationFrame(() => setTimeout(() => hero.classList.add('play'), 60));
+  if (hero) {
+    hero.querySelectorAll('.w').forEach((w, i) => { w.style.transitionDelay = `${i * 90}ms`; });
+    requestAnimationFrame(() => setTimeout(() => hero.classList.add('play'), 60));
+  }
 
   // Top bar turns solid once the hero is scrolled past a little.
   const bar = document.querySelector('.topbar');
@@ -17,7 +19,7 @@
   const scenes = [...document.querySelectorAll('.scene')];
   function update() {
     const vh = innerHeight;
-    bar.classList.toggle('solid', scrollY > 40);
+    if (bar) bar.classList.toggle('solid', scrollY > 40);
     if (reduce) return;
     for (const s of scenes) {
       const r = s.getBoundingClientRect();
@@ -36,7 +38,13 @@
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .15 });
-  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 80}ms`; io.observe(el); });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 3) * 80}ms`;
+    // Clear the stagger once the reveal finishes so later hover transitions aren't delayed.
+    el.addEventListener('transitionend', e => { if (e.target === el && e.propertyName === 'opacity') el.style.transitionDelay = ''; });
+    io.observe(el);
+  });
 
-  document.getElementById('yr').textContent = new Date().getFullYear();
+  const yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
 })();
