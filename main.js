@@ -1,6 +1,5 @@
 // Small enhancements for the personal site. Without this file the page still renders in full.
 (() => {
-  document.documentElement.classList.add('ready'); // tells the inline safety net in index.html that the script loaded
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Top bar gets a cream background and a hairline once the page is scrolled.
@@ -24,14 +23,19 @@
         el.classList.add('in');
         io.unobserve(el);
       });
-    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
     items.forEach(el => {
       // Drop the stagger once the fade ends so hover transitions are not delayed.
-      el.addEventListener('transitionend', e => { if (e.target === el && e.propertyName === 'opacity') el.style.transitionDelay = ''; });
+      const clear = e => { if (e.target === el && e.propertyName === 'opacity') el.style.transitionDelay = ''; };
+      el.addEventListener('transitionend', clear);
+      el.addEventListener('transitioncancel', clear);
       io.observe(el);
     });
   }
 
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
+
+  // Last step on purpose: if anything above throws, the inline safety net in index.html still reveals the page.
+  document.documentElement.classList.add('ready');
 })();
