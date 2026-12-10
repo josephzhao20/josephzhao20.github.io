@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Super Student Sorter</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Righteous&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --primary: #4f35c2;
+    --primary-mid: #6a50d8;
+    --primary-light: #eeebff;
+    --primary-border: #c4baf5;
+    --accent: #ff6b1a;
+    --accent-light: #fff1ea;
+    --accent-border: #ffc49e;
+    --accent-bright: #ff8c42;
+    --white: #ffffff;
+    --off-white: #f6f5ff;
+    --text: #1a1730;
+    --text-muted: #6b6585;
+    --border: #dddaf5;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(79,53,194,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--primary);
+    color: white;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 72px;
+    border-bottom: 4px solid var(--accent-bright);
+  }
+
+  .mascot { font-size: 28px; }
+
+  header h1 {
+    font-family: 'Righteous', sans-serif;
+    font-size: 1.75rem;
+    letter-spacing: 1px;
+    color: #fff;
+    line-height: 1;
+  }
+
+  header h1 span {
+    color: var(--accent-bright);
+  }
+
+  header p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.70);
+    margin-top: 2px;
+  }
+
+  /* ── Layout ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .card-title {
+    font-family: 'Righteous', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── Upload zone ── */
+  .upload-zone {
+    border: 2px dashed var(--primary-border);
+    background: var(--primary-light);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+  }
+
+  .upload-zone:hover, .upload-zone.drag-over {
+    border-color: var(--primary-mid);
+    background: #e0d9ff;
+  }
+
+  .upload-zone input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+
+  .upload-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+  .upload-zone p { color: var(--text-muted); font-size: 0.9rem; }
+  .upload-zone p strong { color: var(--primary); }
+
+  .file-name {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--primary);
+    font-weight: 700;
+    display: none;
+  }
+
+  /* ── Settings row ── */
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 580px) { .settings-grid { grid-template-columns: 1fr 1fr; } }
+
+  .field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+  }
+
+  .field input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s;
+  }
+
+  .field input[type="number"]:focus {
+    outline: none;
+    border-color: var(--primary-mid);
+  }
+
+  /* ── Run button ── */
+  .btn-run {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Righteous', sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-run:hover { background: var(--primary-mid); }
+  .btn-run:active { transform: scale(0.99); }
+  .btn-run:disabled { background: #aaa; cursor: not-allowed; }
+
+  /* ── Status bar ── */
+  .status-bar {
+    display: none;
+    background: var(--accent-light);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius);
+    padding: 0.85rem 1.1rem;
+    font-size: 0.9rem;
+    color: #a03d00;
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .status-bar.show { display: flex; }
+
+  .status-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .status-bar.success { background: var(--primary-light); border-color: var(--primary-border); color: var(--primary); }
+  .status-bar.success .status-dot { background: var(--primary); }
+
+  /* ── Score banner ── */
+  .score-banner {
+    display: none;
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .score-banner.show { display: flex; }
+  .score-banner.perfect { background: var(--primary-light); border: 1px solid var(--primary-border); }
+  .score-banner.good { background: var(--accent-light); border: 1px solid var(--accent-border); }
+
+  .score-big {
+    font-family: 'Righteous', sans-serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--primary);
+  }
+
+  .score-banner.good .score-big { color: var(--accent); }
+
+  .score-label { font-size: 0.85rem; color: var(--text-muted); }
+  .score-meta { font-size: 0.82rem; color: var(--text-muted); text-align: right; }
+
+  /* ── Export button ── */
+  .btn-export {
+    padding: 9px 18px;
+    background: white;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    border-radius: 6px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-export:hover { background: var(--primary-light); }
+
+  /* ── Groups grid ── */
+  .groups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .group-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+
+  .group-card-title {
+    font-family: 'Righteous', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .group-size-badge {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    border-radius: 100px;
+    padding: 2px 8px;
+  }
+
+  .group-member {
+    font-size: 0.88rem;
+    padding: 5px 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+  }
+
+  .group-member:last-child { border-bottom: none; }
+
+  .member-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--primary-mid);
+    flex-shrink: 0;
+  }
+
+  .member-dot.unsatisfied { background: #e07b20; }
+
+  /* ── Preview table ── */
+  .preview-wrap { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  th {
+    background: var(--primary);
+    color: white;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #eee;
+    color: var(--text);
+  }
+
+  tr:nth-child(even) td { background: var(--off-white); }
+
+  /* ── Placeholder ── */
+  .placeholder {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--text-muted);
+  }
+
+  .placeholder-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+  .empty-hint {
+    font-size: 0.8rem;
+    margin-top: 0.35rem;
+    color: #aaa;
+  }
+
+  /* ── Format hint ── */
+  .format-hint {
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 0.75rem;
+  }
+
+  .format-hint strong { color: var(--text); }
+
+  code {
+    font-family: monospace;
+    background: #eee;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    color: #333;
+  }
+
+  /* ── Tabs ── */
+  .tab-bar {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 1.25rem;
+  }
+
+  .tab-btn {
+    padding: 9px 18px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .tab-btn:hover { color: var(--primary); }
+
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── Manual entry form ── */
+  .student-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    background: var(--off-white);
+    border: 1px solid var(--border);
+  }
+
+  .student-row input[type="text"] {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s;
+    min-width: 80px;
+  }
+
+  .student-row input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-mid);
+  }
+
+  .student-row input[type="text"]::placeholder { color: #bbb; }
+
+  .student-row input.name-input {
+    flex: 2;
+    min-width: 120px;
+    font-weight: 700;
+    border-color: var(--primary-border);
+    background: var(--primary-light);
+  }
+
+  .student-row input.choice-input {
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .row-actions {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .btn-add-choice {
+    background: none;
+    border: 1px dashed var(--primary-border);
+    border-radius: 6px;
+    color: var(--primary);
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  .btn-add-choice:hover { background: var(--primary-light); border-color: var(--primary); }
+
+  .btn-remove-row {
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    color: #bbb;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+  }
+
+  .btn-remove-row:hover { color: #c0392b; border-color: #c0392b; }
+
+  .btn-add-row {
+    margin-top: 0.75rem;
+    padding: 8px 16px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1.5px dashed var(--primary-border);
+    border-radius: 6px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+    width: 100%;
+  }
+
+  .btn-add-row:hover { background: #ddd8ff; }
+
+  .form-student-count {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.6rem;
+    text-align: right;
+  }
+
+  .rows-container {
+    max-height: 420px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mascot">🎓</div>
+  <div>
+    <h1><span>Super</span> Student Sorter</h1>
+    <p>Sort any group of students by preference — fast &amp; fair</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- Input Card (tabbed) -->
+  <div class="card">
+    <div class="card-title">📋 Student List</div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('upload', this)">📂 Upload CSV</button>
+      <button class="tab-btn" onclick="switchTab('manual', this)">✏️ Enter Manually</button>
+    </div>
+
+    <!-- Tab 1: Upload -->
+    <div class="tab-panel active" id="tab-upload">
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="csvFile" accept=".csv" />
+        <div class="upload-icon">📂</div>
+        <p><strong>Click to upload</strong> or drag &amp; drop your CSV</p>
+        <p>Accepted format: .csv file</p>
+        <div class="file-name" id="fileName"></div>
+      </div>
+      <div class="format-hint">
+        <strong>CSV format:</strong> First column is student name. Remaining columns are preferred groupmates.<br/>
+        Example row: <code>Alice,Bob,Carol,Diana</code>
+      </div>
+      <div id="previewSection" style="margin-top: 1.25rem; display: none;">
+        <div class="card-title" style="font-size: 1rem;">👀 Preview</div>
+        <div class="preview-wrap"><table id="previewTable"></table></div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Manual Entry -->
+    <div class="tab-panel" id="tab-manual">
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.85rem;">Enter each student's name and as many preferences as you like. Use <strong>+</strong> to add more choices per student.</p>
+      <div class="rows-container" id="manualRows"></div>
+      <button class="btn-add-row" onclick="addManualRow()">+ Add Student</button>
+      <div class="form-student-count" id="manualCount">0 students entered</div>
+      <div style="margin-top: 1rem; display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn-export" style="background: var(--primary); color: white; border-color: var(--primary);" onclick="loadManualStudents()">✓ Use These Students</button>
+        <button class="btn-export" onclick="clearManualForm()">🗑 Clear All</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Settings Card -->
+  <div class="card">
+    <div class="card-title">⚙️ Settings</div>
+    <div class="settings-grid">
+      <div class="field">
+        <label>Min Group Size</label>
+        <input type="number" id="minSize" value="3" min="2" max="10" />
+      </div>
+      <div class="field">
+        <label>Max Group Size</label>
+        <input type="number" id="maxSize" value="5" min="2" max="10" />
+      </div>
+      <div class="field">
+        <label>Max Attempts</label>
+        <input type="number" id="maxIter" value="500" min="10" max="2000" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Run Button -->
+  <button class="btn-run" id="runBtn" disabled onclick="runSorter()">
+    🎓 Sort Into Groups
+  </button>
+
+  <!-- Status -->
+  <div class="status-bar" id="statusBar">
+    <div class="status-dot"></div>
+    <span id="statusMsg">Running...</span>
+  </div>
+
+  <!-- Results -->
+  <div id="resultsSection" style="display: none;">
+
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+      <div class="card-title" style="margin: 0;">🏆 Results</div>
+      <button class="btn-export" onclick="exportCSV()">⬇ Export CSV</button>
+    </div>
+
+    <div class="score-banner" id="scoreBanner">
+      <div>
+        <div class="score-big" id="scoreNum">—</div>
+        <div class="score-label">students matched with a preference</div>
+      </div>
+      <div class="score-meta" id="scoreMeta"></div>
+    </div>
+
+    <div class="groups-grid" id="groupsGrid"></div>
+
+  </div>
+
+</main>
+
+<script>
+// ─────────────────────────────────────────────
+// Inline sorter (translated + optimized from Python)
+// ─────────────────────────────────────────────
+
+class Student {
+  constructor(name, choices) {
+    this.name = name;
+    this.choices = choices.map(c => c.trim()).filter(c => c !== "");
+    this.group = null;
+  }
+  assignToGroup(g) { this.group = g; }
+  hasChoiceInGroup(g) {
+    const names = g.getMemberNames();
+    return this.choices.some(c => names.includes(c));
+  }
+  // OPT #2: Mutual preference score
+  mutualScore(g) {
+    let score = 0;
+    for (const m of g.members) {
+      const iChose = this.choices.includes(m.name);
+      const theyChose = m.choices.includes(this.name);
+      if (iChose && theyChose) score += 2;
+      else if (iChose || theyChose) score += 1;
+    }
+    return score;
+  }
+}
+
+class Group {
+  constructor() { this.members = []; }
+  addMember(s) { this.members.push(s); s.assignToGroup(this); }
+  getMemberNames() { return this.members.map(s => s.name); }
+  removeMember(s) { this.members = this.members.filter(m => m.name !== s.name); s.group = null; }
+}
+
+// OPT #5: Satisfaction score
+function satisfaction(students) {
+  const sat = students.filter(s => s.group && s.hasChoiceInGroup(s.group)).length;
+  return (sat / students.length) * 100;
+}
+
+// OPT #4: Swap-based post-processing
+function swapPass(students, groups, minSize, maxSize) {
+  let improved = true;
+  let passes = 0;
+  while (improved && passes < 30) {
+    improved = false;
+    passes++;
+    for (const student of students) {
+      if (student.hasChoiceInGroup(student.group)) continue;
+      const currentGroup = student.group;
+
+      for (const targetGroup of groups) {
+        if (targetGroup === currentGroup) continue;
+
+        // Try move
+        if (currentGroup.members.length - 1 >= minSize && targetGroup.members.length < maxSize) {
+          const before = satisfaction(students);
+          currentGroup.removeMember(student);
+          targetGroup.addMember(student);
+          if (satisfaction(students) > before) { improved = true; break; }
+          targetGroup.removeMember(student);
+          currentGroup.addMember(student);
+        }
+
+        // Try swap
+        for (const other of [...targetGroup.members]) {
+          const before = satisfaction(students);
+          const grpA = student.group, grpB = other.group;
+          grpA.removeMember(student);
+          grpB.removeMember(other);
+          grpA.addMember(other);
+          grpB.addMember(student);
+          if (satisfaction(students) > before) { improved = true; break; }
+          grpA.removeMember(other);
+          grpB.removeMember(student);
+          grpA.addMember(student);
+          grpB.addMember(other);
+        }
+        if (improved) break;
+      }
+    }
+  }
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function sortStudents(students, maxSize = 5, minSize = 3, maxIter = 500) {
+  const numGroups = Math.ceil(students.length / maxSize);
+  let bestGroups = null, bestScore = -1, iterations = 0;
+
+  while (iterations < maxIter) {
+    iterations++;
+    for (const s of students) s.group = null;
+
+    // OPT #3: Weighted order — hardest to place first
+    const appearances = {};
+    for (const s of students) appearances[s.name] = 0;
+    for (const s of students) for (const c of s.choices) { if (c in appearances) appearances[c]++; }
+
+    const sorted = [...students].sort((a, b) => {
+      const aS = appearances[a.name] + a.choices.filter(c => (appearances[c] || 0) > 2).length;
+      const bS = appearances[b.name] + b.choices.filter(c => (appearances[c] || 0) > 2).length;
+      return aS - bS;
+    });
+
+    const tierSize = Math.max(3, Math.floor(sorted.length / 5));
+    for (let i = 0; i < sorted.length; i += tierSize) {
+      const t = sorted.slice(i, i + tierSize);
+      shuffle(t);
+      for (let j = 0; j < t.length; j++) sorted[i + j] = t[j];
+    }
+
+    const clone = [...sorted];
+    const groups = [];
+    const first = new Group();
+    first.addMember(clone.shift());
+    groups.push(first);
+
+    while (clone.length > 0) {
+      const student = clone[0];
+      let placed = false;
+
+      // OPT #2: Pick group with highest mutual score
+      const eligible = groups.filter(g => g.members.length < maxSize && student.mutualScore(g) > 0);
+      if (eligible.length > 0) {
+        eligible.sort((a, b) => student.mutualScore(b) - student.mutualScore(a));
+        eligible[0].addMember(student);
+        clone.shift();
+        placed = true;
+      }
+
+      if (!placed) {
+        if (groups.length < numGroups) {
+          const ng = new Group();
+          ng.addMember(student);
+          groups.push(ng);
+          clone.shift();
+        } else {
+          const minG = groups.reduce((a, b) => a.members.length <= b.members.length ? a : b);
+          if (minG.members.length < maxSize) {
+            minG.addMember(student);
+            clone.shift();
+          } else {
+            const any = groups.find(g => g.members.length < maxSize);
+            if (any) { any.addMember(student); clone.shift(); } else break;
+          }
+        }
+      }
+    }
+
+    // OPT #4: Swap pass
+    swapPass(students, groups, minSize, maxSize);
+
+    // OPT #5: Score
+    const score = satisfaction(students);
+    if (score > bestScore) {
+      bestScore = score;
+      bestGroups = groups.map(g => { const ng = new Group(); ng.members = [...g.members]; return ng; });
+    }
+    if (score === 100) break;
+  }
+
+  // Restore best assignment
+  for (const s of students) s.group = null;
+  for (const g of bestGroups) for (const m of g.members) m.group = g;
+
+  return { groups: bestGroups, score: Math.round(bestScore), iterations };
+}
+
+// ─────────────────────────────────────────────
+// CSV parsing
+// ─────────────────────────────────────────────
+function parseCSV(text) {
+  const lines = text.trim().split("\n");
+  const students = [];
+  for (let i = 1; i < lines.length; i++) {
+    const parts = lines[i].split(",").map(p => p.trim().replace(/^"|"$/g, ""));
+    if (!parts[0]) continue;
+    students.push(new Student(parts[0], parts.slice(1)));
+  }
+  return students;
+}
+
+// ─────────────────────────────────────────────
+// UI State
+// ─────────────────────────────────────────────
+let parsedStudents = [];
+let lastGroups = [];
+
+// File upload handler
+const csvInput = document.getElementById("csvFile");
+const uploadZone = document.getElementById("uploadZone");
+
+csvInput.addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => handleCSV(ev.target.result, file.name);
+  reader.readAsText(file);
+});
+
+uploadZone.addEventListener("dragover", e => { e.preventDefault(); uploadZone.classList.add("drag-over"); });
+uploadZone.addEventListener("dragleave", () => uploadZone.classList.remove("drag-over"));
+uploadZone.addEventListener("drop", e => {
+  e.preventDefault();
+  uploadZone.classList.remove("drag-over");
+  const file = e.dataTransfer.files[0];
+  if (!file || !file.name.endsWith(".csv")) return alert("Please drop a .csv file.");
+  const reader = new FileReader();
+  reader.onload = ev => handleCSV(ev.target.result, file.name);
+  reader.readAsText(file);
+});
+
+function handleCSV(text, fileName) {
+  parsedStudents = parseCSV(text);
+  document.getElementById("fileName").textContent = `✓ ${fileName} — ${parsedStudents.length} students loaded`;
+  document.getElementById("fileName").style.display = "block";
+  document.getElementById("runBtn").disabled = false;
+  renderPreview(parsedStudents);
+}
+
+function renderPreview(students) {
+  const section = document.getElementById("previewSection");
+  const table = document.getElementById("previewTable");
+  const maxChoices = Math.max(...students.map(s => s.choices.length));
+
+  let html = "<thead><tr><th>Name</th>";
+  for (let i = 1; i <= maxChoices; i++) html += `<th>Choice ${i}</th>`;
+  html += "</tr></thead><tbody>";
+  for (const s of students.slice(0, 8)) {
+    html += `<tr><td>${s.name}</td>`;
+    for (let i = 0; i < maxChoices; i++) html += `<td>${s.choices[i] || "—"}</td>`;
+    html += "</tr>";
+  }
+  if (students.length > 8) html += `<tr><td colspan="${maxChoices + 1}" style="color:#aaa; font-style: italic;">... and ${students.length - 8} more students</td></tr>`;
+  html += "</tbody>";
+  table.innerHTML = html;
+  section.style.display = "block";
+}
+
+// Run sorter
+function runSorter() {
+  if (!parsedStudents.length) return;
+
+  const maxSize = parseInt(document.getElementById("maxSize").value) || 5;
+  const minSize = parseInt(document.getElementById("minSize").value) || 3;
+  const maxIter = parseInt(document.getElementById("maxIter").value) || 500;
+
+  const statusBar = document.getElementById("statusBar");
+  const statusMsg = document.getElementById("statusMsg");
+
+  statusBar.className = "status-bar show";
+  statusMsg.textContent = "Sorting students into groups...";
+  document.getElementById("resultsSection").style.display = "none";
+  document.getElementById("runBtn").disabled = true;
+
+  // Run after brief delay so the UI updates
+  setTimeout(() => {
+    const { groups, score, iterations } = sortStudents(parsedStudents, maxSize, minSize, maxIter);
+    lastGroups = groups;
+
+    statusBar.className = "status-bar show " + (score === 100 ? "success" : "");
+    statusMsg.textContent = score === 100
+      ? `Perfect match found in ${iterations} iteration${iterations !== 1 ? "s" : ""}!`
+      : `Best result found after ${iterations} iterations. Score: ${score}%`;
+
+    renderResults(groups, score, iterations, parsedStudents);
+    document.getElementById("runBtn").disabled = false;
+  }, 50);
+}
+
+function renderResults(groups, score, iterations, students) {
+  const section = document.getElementById("resultsSection");
+  const banner = document.getElementById("scoreBanner");
+  const scoreNum = document.getElementById("scoreNum");
+  const scoreMeta = document.getElementById("scoreMeta");
+  const grid = document.getElementById("groupsGrid");
+
+  const satisfied = students.filter(s => s.group && s.hasChoiceInGroup(s.group)).length;
+
+  scoreNum.textContent = `${score}%`;
+  scoreMeta.innerHTML = `${satisfied} of ${students.length} students satisfied<br/>${groups.length} groups · ${iterations} iterations`;
+
+  banner.className = "score-banner show " + (score === 100 ? "perfect" : "good");
+
+  let gridHTML = "";
+  groups.forEach((g, i) => {
+    gridHTML += `<div class="group-card">
+      <div class="group-card-title">
+        Group ${i + 1}
+        <span class="group-size-badge">${g.members.length} members</span>
+      </div>`;
+    for (const m of g.members) {
+      const satisfied = m.hasChoiceInGroup(g);
+      gridHTML += `<div class="group-member">
+        <div class="member-dot ${satisfied ? "" : "unsatisfied"}"></div>
+        ${m.name}
+      </div>`;
+    }
+    gridHTML += "</div>";
+  });
+
+  grid.innerHTML = gridHTML;
+  section.style.display = "block";
+}
+
+// ─────────────────────────────────────────────
+// Tab switching
+// ─────────────────────────────────────────────
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ─────────────────────────────────────────────
+// Manual entry form
+// ─────────────────────────────────────────────
+let rowCount = 0;
+
+function addManualRow(name, choices) {
+  rowCount++;
+  const id = 'row-' + rowCount;
+  const container = document.getElementById('manualRows');
+  const div = document.createElement('div');
+  div.className = 'student-row';
+  div.id = id;
+
+  // Name input
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text';
+  nameInput.className = 'name-input';
+  nameInput.placeholder = 'Student name';
+  nameInput.value = name || '';
+  nameInput.addEventListener('input', updateManualCount);
+  div.appendChild(nameInput);
+
+  // Pre-fill choices if provided, otherwise start with one blank
+  const initialChoices = (choices && choices.length > 0) ? choices : [''];
+  for (const val of initialChoices) {
+    div.appendChild(makeChoiceInput(val, div));
+  }
+
+  // Row actions: + choice button and × remove row button
+  const actions = document.createElement('div');
+  actions.className = 'row-actions';
+
+  const addChoiceBtn = document.createElement('button');
+  addChoiceBtn.className = 'btn-add-choice';
+  addChoiceBtn.title = 'Add another preference';
+  addChoiceBtn.textContent = '+';
+  addChoiceBtn.addEventListener('click', () => {
+    const newChoice = makeChoiceInput('', div);
+    div.insertBefore(newChoice, actions);
+    newChoice.focus();
+    renumberChoices(div);
+  });
+
+  const removeRowBtn = document.createElement('button');
+  removeRowBtn.className = 'btn-remove-row';
+  removeRowBtn.title = 'Remove student';
+  removeRowBtn.textContent = '×';
+  removeRowBtn.addEventListener('click', () => { div.remove(); updateManualCount(); });
+
+  actions.appendChild(addChoiceBtn);
+  actions.appendChild(removeRowBtn);
+  div.appendChild(actions);
+
+  container.appendChild(div);
+  updateManualCount();
+  nameInput.focus();
+}
+
+function makeChoiceInput(value, rowDiv) {
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'choice-input';
+  input.value = value || '';
+  // Count existing choice inputs to number the placeholder
+  const existingChoices = rowDiv ? rowDiv.querySelectorAll('.choice-input').length : 0;
+  input.placeholder = `Choice ${existingChoices + 1}`;
+  return input;
+}
+
+function renumberChoices(rowDiv) {
+  const choices = rowDiv.querySelectorAll('.choice-input');
+  choices.forEach((inp, i) => { inp.placeholder = `Choice ${i + 1}`; });
+}
+
+function removeManualRow(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+  updateManualCount();
+}
+
+function updateManualCount() {
+  const rows = document.querySelectorAll('#manualRows .student-row');
+  const count = [...rows].filter(r => r.querySelector('.name-input').value.trim() !== '').length;
+  document.getElementById('manualCount').textContent = `${count} student${count !== 1 ? 's' : ''} entered`;
+}
+
+function getManualStudentNames() {
+  return [...document.querySelectorAll('#manualRows .student-row .name-input')].map(i => i.value.trim());
+}
+
+function loadManualStudents() {
+  const rows = document.querySelectorAll('#manualRows .student-row');
+  const students = [];
+  for (const row of rows) {
+    const name = row.querySelector('.name-input').value.trim();
+    if (!name) continue;
+    const choices = [...row.querySelectorAll('.choice-input')]
+      .map(i => i.value.trim()).filter(c => c !== '');
+    students.push(new Student(name, choices));
+  }
+  if (students.length < 2) {
+    alert('Please enter at least 2 students.');
+    return;
+  }
+  parsedStudents = students;
+  document.getElementById('runBtn').disabled = false;
+
+  const statusBar = document.getElementById('statusBar');
+  const statusMsg = document.getElementById('statusMsg');
+  statusBar.className = 'status-bar show success';
+  statusMsg.textContent = `✓ ${students.length} students loaded from manual entry. Ready to sort!`;
+}
+
+function clearManualForm() {
+  document.getElementById('manualRows').innerHTML = '';
+  rowCount = 0;
+  parsedStudents = [];
+  document.getElementById('runBtn').disabled = true;
+  updateManualCount();
+}
+
+// Pre-populate with blank rows on page load
+window.addEventListener('DOMContentLoaded', () => {
+  for (let i = 0; i < 5; i++) addManualRow();
+});
+
+// ─────────────────────────────────────────────
+// Export results as CSV
+// ─────────────────────────────────────────────
+function exportCSV() {
+  if (!lastGroups.length) return;
+  let csv = "Group,Member\n";
+  lastGroups.forEach((g, i) => {
+    for (const m of g.members) csv += `Group ${i + 1},${m.name}\n`;
+  });
+  const blob = new Blob([csv], { type: "text/csv" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "student_groups.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
