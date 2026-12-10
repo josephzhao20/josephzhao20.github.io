@@ -33,6 +33,22 @@
     });
   }
 
+  // Demo videos play while on screen and pause when scrolled away. With reduced motion they stay
+  // still on their poster frame and get controls, so nothing moves unless the visitor asks.
+  const videos = document.querySelectorAll('.frame video');
+  if (reduce || !('IntersectionObserver' in window)) {
+    videos.forEach(v => { v.controls = true; });
+  } else {
+    const vio = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting) v.play().catch(() => { v.controls = true; });
+        else v.pause();
+      });
+    }, { threshold: 0.35 });
+    videos.forEach(v => vio.observe(v));
+  }
+
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
 
