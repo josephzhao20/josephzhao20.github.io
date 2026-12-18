@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PinSight · Joseph Zhao</title>
+<meta name="description" content="Take a photo of the bowling alley&#x27;s scoreboard, and PinSight scores the game, files it and adds it to your stats." />
+<meta property="og:title" content="PinSight · Joseph Zhao" />
+<meta property="og:description" content="Take a photo of the bowling alley&#x27;s scoreboard, and PinSight scores the game, files it and adds it to your stats." />
+<meta property="og:image" content="https://josephzhao20.github.io/img/pinsight.jpg" />
+<meta property="og:url" content="https://josephzhao20.github.io/projects/pinsight/" />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:," />
+<meta name="theme-color" content="#FBF6EE" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,500&family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../styles.css" />
+<script>document.documentElement.className = 'js'; setTimeout(function () { var h = document.documentElement; if (!h.classList.contains('ready')) h.className = 'no-js'; }, 3000);</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../../">Joseph Zhao</a>
+  <nav aria-label="Main">
+    <a href="../../#projects">Projects</a>
+    <a href="../../#tools">Tools</a>
+    <a href="../../#about">About</a>
+  </nav>
+</header>
+
+<main id="main" class="case wrap">
+  <a class="back" href="../../#project-pinsight"><span aria-hidden="true">←</span> All projects</a>
+
+  <header class="case-head reveal">
+    <p class="kicker">Personal project · Live</p>
+    <h1>PinSight</h1>
+    <p class="lede">Take a photo of the bowling alley&#x27;s scoreboard, and PinSight scores the game, files it and adds it to your stats.</p>
+  </header>
+
+  <figure class="frame case-frame reveal"><video src="../../video/pinsight.mp4" poster="../../img/pinsight.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="Demo: the PinSight home screen, scoreboard scan, game history and stats chart"></video></figure>
+
+  <div class="case-grid">
+    <article class="case-body">
+      <section class="reveal" aria-labelledby="problem-h">
+        <h2 id="problem-h">The problem</h2>
+      <p>My bowling league&#x27;s scores lived on the alley&#x27;s screens and nowhere else, and typing every frame into an app by hand got old fast. I built a no-code version in 2024, then rebuilt it from scratch.</p>
+      </section>
+      <section class="reveal" aria-labelledby="features-h">
+        <h2 id="features-h">What it does</h2>
+        <ul class="points">
+        <li><strong>Scan.</strong> Photograph the scoreboard and an AI vision model reads every frame. You check the result before it is saved.</li>
+        <li><strong>History.</strong> Every session, grouped by month and filterable by league, with each game's frames.</li>
+        <li><strong>Stats hub.</strong> Average, strike and spare percentages, closed frames, a running and weekly trend chart, records and per-frame breakdowns.</li>
+        <li><strong>Progress.</strong> Goals with progress bars, streaks, milestones and an activity calendar.</li>
+        <li><strong>Details that matter to bowlers.</strong> Leagues, practice, league and tournament sessions, handicap, and the ball you used.</li>
+        </ul>
+      </section>
+      <section class="reveal" aria-labelledby="build-h">
+        <h2 id="build-h">How it's built</h2>
+        <ul class="points">
+        <li>Next.js 16, React 19, TypeScript and Tailwind, with Supabase for sign-in and the Postgres database.</li>
+        <li>Scoreboard reading uses Google Gemini vision models, with photo cropping and orientation fixes before the call, a rate limit, and validation of the model&#x27;s answer before anything is saved.</li>
+        <li>Bowling scoring (strikes, spares and the tenth frame), stats and filters are covered by Vitest unit tests. Charts use Recharts.</li>
+        <li>A demo mode runs the whole app on a sample season with no database or API key.</li>
+        </ul>
+      </section>
+    </article>
+
+    <aside class="specs reveal" aria-labelledby="specs-h">
+      <div class="specs-card">
+        <h2 id="specs-h">Specs</h2>
+        <dl>
+          <div><dt>Type</dt><dd>Personal project</dd></div>
+          <div><dt>Status</dt><dd>Live (sign-in required)</dd></div>
+          <div><dt>Built</dt><dd>Jul – Oct 2026 (rebuild)</dd></div>
+          <div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Tailwind</dd></div>
+          <div><dt>Data</dt><dd>Supabase (Postgres, auth)</dd></div>
+          <div><dt>AI</dt><dd>Google Gemini vision</dd></div>
+          <div><dt>Testing</dt><dd>Vitest</dd></div>
+        </dl>
+        <a class="visit" href="https://bowls-zeta.vercel.app" target="_blank" rel="noopener">Open PinSight <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+        <p class="note">Sign-in required.</p>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="case-next" aria-label="More projects">
+    <a href="../gamenight/"><span class="dir"><span aria-hidden="true">←</span> Previous</span><span class="title">Game Night</span></a>
+    <a href="../fantasy/"><span class="dir">Next <span aria-hidden="true">→</span></span><span class="title">Fantasy Friend</span></a>
+  </nav>
+</main>
+
+<footer class="footer case-footer wrap">
+  <p class="fine">© <span id="yr">2026</span> Joseph Zhao</p>
+</footer>
+
+<script src="../../main.js" defer></script>
+</body>
+</html>

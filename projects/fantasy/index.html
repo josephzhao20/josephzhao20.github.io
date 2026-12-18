@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fantasy Friend · Joseph Zhao</title>
+<meta name="description" content="A fantasy football dashboard that pulls in all of your ESPN leagues and tells you what needs doing this week." />
+<meta property="og:title" content="Fantasy Friend · Joseph Zhao" />
+<meta property="og:description" content="A fantasy football dashboard that pulls in all of your ESPN leagues and tells you what needs doing this week." />
+<meta property="og:image" content="https://josephzhao20.github.io/img/fantasy.jpg" />
+<meta property="og:url" content="https://josephzhao20.github.io/projects/fantasy/" />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:," />
+<meta name="theme-color" content="#FBF6EE" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,500&family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../styles.css" />
+<script>document.documentElement.className = 'js'; setTimeout(function () { var h = document.documentElement; if (!h.classList.contains('ready')) h.className = 'no-js'; }, 3000);</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../../">Joseph Zhao</a>
+  <nav aria-label="Main">
+    <a href="../../#projects">Projects</a>
+    <a href="../../#tools">Tools</a>
+    <a href="../../#about">About</a>
+  </nav>
+</header>
+
+<main id="main" class="case wrap">
+  <a class="back" href="../../#project-fantasy"><span aria-hidden="true">←</span> All projects</a>
+
+  <header class="case-head reveal">
+    <p class="kicker">Personal project · Live</p>
+    <h1>Fantasy Friend</h1>
+    <p class="lede">A fantasy football dashboard that pulls in all of your ESPN leagues and tells you what needs doing this week.</p>
+  </header>
+
+  <figure class="frame case-frame reveal"><video src="../../video/fantasy.mp4" poster="../../img/fantasy.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="Demo: the Fantasy Friend weekly overview, lineup to-dos, player projections and trade tools"></video></figure>
+
+  <div class="case-grid">
+    <article class="case-body">
+      <section class="reveal" aria-labelledby="problem-h">
+        <h2 id="problem-h">The problem</h2>
+      <p>I play in more than a dozen ESPN leagues. Checking each one every week for injuries, lineup holes and free agents took longer than the games.</p>
+      </section>
+      <section class="reveal" aria-labelledby="features-h">
+        <h2 id="features-h">What it does</h2>
+        <ul class="points">
+        <li><strong>One week view.</strong> Expected wins, how many leagues you're favored in, and the next kickoff, across every league at once.</li>
+        <li><strong>To-do list.</strong> Questionable players, better starts and lineup locks to watch, each with the projected gain.</li>
+        <li><strong>Free agents.</strong> The best available players, and the adds that would actually improve a lineup.</li>
+        <li><strong>Players.</strong> Projections for every player you own, plus a watchlist and pickups.</li>
+        <li><strong>Trades.</strong> Trades ranked by how much they raise your title odds, trade targets, a value calculator and a lineup-aware check of any offer.</li>
+        <li><strong>Alerts.</strong> Push notifications for the things that need attention.</li>
+        </ul>
+      </section>
+      <section class="reveal" aria-labelledby="build-h">
+        <h2 id="build-h">How it's built</h2>
+        <ul class="points">
+        <li>Next.js 15, React 19, TypeScript and Tailwind, with Supabase Postgres and pg_cron running an hourly sync.</li>
+        <li>Only one folder knows about ESPN&#x27;s API. Everything else uses provider-neutral types, so other fantasy platforms can plug in without touching the app.</li>
+        <li>Each person connects their own ESPN account, and new leagues are discovered daily.</li>
+        <li>Vitest tests against recorded ESPN responses, plus a check of the database&#x27;s row-level security.</li>
+        </ul>
+      </section>
+    </article>
+
+    <aside class="specs reveal" aria-labelledby="specs-h">
+      <div class="specs-card">
+        <h2 id="specs-h">Specs</h2>
+        <dl>
+          <div><dt>Type</dt><dd>Personal project</dd></div>
+          <div><dt>Status</dt><dd>Live (sign-in required)</dd></div>
+          <div><dt>Built</dt><dd>Sep 2026 – present</dd></div>
+          <div><dt>Stack</dt><dd>Next.js 15, React 19, TypeScript, Tailwind</dd></div>
+          <div><dt>Data</dt><dd>Supabase (Postgres, pg_cron)</dd></div>
+          <div><dt>Hosting</dt><dd>Vercel</dd></div>
+          <div><dt>Testing</dt><dd>Vitest</dd></div>
+        </dl>
+        <a class="visit" href="https://fantasyfriend-eight.vercel.app" target="_blank" rel="noopener">Open Fantasy Friend <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+        <p class="note">Sign-in required.</p>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="case-next" aria-label="More projects">
+    <a href="../pinsight/"><span class="dir"><span aria-hidden="true">←</span> Previous</span><span class="title">PinSight</span></a>
+    <a href="../sorter/"><span class="dir">Next <span aria-hidden="true">→</span></span><span class="title">Super Student Sorter</span></a>
+  </nav>
+</main>
+
+<footer class="footer case-footer wrap">
+  <p class="fine">© <span id="yr">2026</span> Joseph Zhao</p>
+</footer>
+
+<script src="../../main.js" defer></script>
+</body>
+</html>

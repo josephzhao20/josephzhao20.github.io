@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Character Counts · Joseph Zhao</title>
+<meta name="description" content="A rebuilt website for the Reagan Harvey Character Counts Scholarship." />
+<meta property="og:title" content="Character Counts · Joseph Zhao" />
+<meta property="og:description" content="A rebuilt website for the Reagan Harvey Character Counts Scholarship." />
+<meta property="og:image" content="https://josephzhao20.github.io/img/charcounts.jpg" />
+<meta property="og:url" content="https://josephzhao20.github.io/projects/charcounts/" />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:," />
+<meta name="theme-color" content="#FBF6EE" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,500&family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../styles.css" />
+<script>document.documentElement.className = 'js'; setTimeout(function () { var h = document.documentElement; if (!h.classList.contains('ready')) h.className = 'no-js'; }, 3000);</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../../">Joseph Zhao</a>
+  <nav aria-label="Main">
+    <a href="../../#projects">Projects</a>
+    <a href="../../#tools">Tools</a>
+    <a href="../../#about">About</a>
+  </nav>
+</header>
+
+<main id="main" class="case wrap">
+  <a class="back" href="../../#project-charcounts"><span aria-hidden="true">←</span> All projects</a>
+
+  <header class="case-head reveal">
+    <p class="kicker">Client site</p>
+    <h1>Character Counts</h1>
+    <p class="lede">A rebuilt website for the Reagan Harvey Character Counts Scholarship.</p>
+  </header>
+
+  <figure class="frame case-frame reveal"><video src="../../video/charcounts.mp4" poster="../../img/charcounts.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="Demo: the Character Counts home page, winners and ways to give"></video></figure>
+
+  <div class="case-grid">
+    <article class="case-body">
+      <section class="reveal" aria-labelledby="problem-h">
+        <h2 id="problem-h">The problem</h2>
+      <p>The scholarship&#x27;s committee needed a clear, modern site: how the scholarship works, every year&#x27;s winners, and how to give. They also needed to keep it current without a developer.</p>
+      </section>
+      <section class="reveal" aria-labelledby="features-h">
+        <h2 id="features-h">What it does</h2>
+        <ul class="points">
+        <li><strong>How it works,</strong> step by step, for students and families.</li>
+        <li><strong>Winners</strong> for every year, in one place.</li>
+        <li><strong>Ways to give</strong> and the sponsors who make it possible, plus a contact form.</li>
+        </ul>
+      </section>
+      <section class="reveal" aria-labelledby="build-h">
+        <h2 id="build-h">How it's built</h2>
+        <ul class="points">
+        <li>A static Astro site with TypeScript. Pages ship as plain HTML, so they load fast on any phone.</li>
+        <li>Winners, sponsors and giving options live in simple data files with schemas (Zod). The build fails if an entry is malformed, so a typo can&#x27;t break the live site.</li>
+        <li>Vitest tests and Astro type checks, deployed to Vercel on every push.</li>
+        </ul>
+      </section>
+    </article>
+
+    <aside class="specs reveal" aria-labelledby="specs-h">
+      <div class="specs-card">
+        <h2 id="specs-h">Specs</h2>
+        <dl>
+          <div><dt>Type</dt><dd>Client site</dd></div>
+          <div><dt>Status</dt><dd>Live preview</dd></div>
+          <div><dt>Built</dt><dd>Aug 2026</dd></div>
+          <div><dt>Stack</dt><dd>Astro 4, TypeScript, Zod</dd></div>
+          <div><dt>Hosting</dt><dd>Vercel</dd></div>
+          <div><dt>Testing</dt><dd>Vitest, astro check</dd></div>
+        </dl>
+        <a class="visit" href="https://character-counts.vercel.app" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="case-next" aria-label="More projects">
+    <a href="../sorter/"><span class="dir"><span aria-hidden="true">←</span> Previous</span><span class="title">Super Student Sorter</span></a>
+    <a href="../hunt/"><span class="dir">Next <span aria-hidden="true">→</span></span><span class="title">More 2 the Hunt</span></a>
+  </nav>
+</main>
+
+<footer class="footer case-footer wrap">
+  <p class="fine">© <span id="yr">2026</span> Joseph Zhao</p>
+</footer>
+
+<script src="../../main.js" defer></script>
+</body>
+</html>

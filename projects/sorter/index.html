@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Super Student Sorter · Joseph Zhao</title>
+<meta name="description" content="Sorts a class into field-trip groups so every kid is with someone they picked." />
+<meta property="og:title" content="Super Student Sorter · Joseph Zhao" />
+<meta property="og:description" content="Sorts a class into field-trip groups so every kid is with someone they picked." />
+<meta property="og:image" content="https://josephzhao20.github.io/img/sorter.jpg" />
+<meta property="og:url" content="https://josephzhao20.github.io/projects/sorter/" />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:," />
+<meta name="theme-color" content="#FBF6EE" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,500&family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../styles.css" />
+<script>document.documentElement.className = 'js'; setTimeout(function () { var h = document.documentElement; if (!h.classList.contains('ready')) h.className = 'no-js'; }, 3000);</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../../">Joseph Zhao</a>
+  <nav aria-label="Main">
+    <a href="../../#projects">Projects</a>
+    <a href="../../#tools">Tools</a>
+    <a href="../../#about">About</a>
+  </nav>
+</header>
+
+<main id="main" class="case wrap">
+  <a class="back" href="../../#project-sorter"><span aria-hidden="true">←</span> All projects</a>
+
+  <header class="case-head reveal">
+    <p class="kicker">Tool for teachers · Free</p>
+    <h1>Super Student Sorter</h1>
+    <p class="lede">Sorts a class into field-trip groups so every kid is with someone they picked.</p>
+  </header>
+
+  <figure class="frame case-frame reveal"><video src="../../video/sorter.mp4" poster="../../img/sorter.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="Demo: uploading a class list and sorting it into groups"></video></figure>
+
+  <div class="case-grid">
+    <article class="case-body">
+      <section class="reveal" aria-labelledby="problem-h">
+        <h2 id="problem-h">The problem</h2>
+      <p>Teachers at my old elementary school spent hours sorting 50 to 70 kids into field-trip groups by hand, trying to put each kid with a friend they&#x27;d asked for.</p>
+      </section>
+      <section class="reveal" aria-labelledby="features-h">
+        <h2 id="features-h">What it does</h2>
+        <ul class="points">
+        <li><strong>Upload.</strong> A spreadsheet (CSV) where each kid lists three friends.</li>
+        <li><strong>Sort.</strong> One click splits the class into groups of three to five.</li>
+        <li><strong>Score.</strong> The page shows how many kids landed with someone they picked.</li>
+        </ul>
+      </section>
+      <section class="reveal" aria-labelledby="build-h">
+        <h2 id="build-h">How it's built</h2>
+        <ul class="points">
+        <li>A single page of plain HTML, CSS and JavaScript. There is no server, so a class list never leaves the teacher&#x27;s computer.</li>
+        <li>The sorter tries up to 500 randomized arrangements. Each one places the hardest-to-place kids first, favors mutual picks and finishes with a swap pass, and the best arrangement wins.</li>
+        </ul>
+      </section>
+    </article>
+
+    <aside class="specs reveal" aria-labelledby="specs-h">
+      <div class="specs-card">
+        <h2 id="specs-h">Specs</h2>
+        <dl>
+          <div><dt>Type</dt><dd>Tool</dd></div>
+          <div><dt>Status</dt><dd>Free to use on this site</dd></div>
+          <div><dt>Built</dt><dd>Apr 2026</dd></div>
+          <div><dt>Stack</dt><dd>HTML, CSS, JavaScript</dd></div>
+          <div><dt>Privacy</dt><dd>Runs entirely in the browser</dd></div>
+        </dl>
+        <a class="visit" href="../../sorter/">Try the sorter <span aria-hidden="true">→</span></a>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="case-next" aria-label="More projects">
+    <a href="../fantasy/"><span class="dir"><span aria-hidden="true">←</span> Previous</span><span class="title">Fantasy Friend</span></a>
+    <a href="../charcounts/"><span class="dir">Next <span aria-hidden="true">→</span></span><span class="title">Character Counts</span></a>
+  </nav>
+</main>
+
+<footer class="footer case-footer wrap">
+  <p class="fine">© <span id="yr">2026</span> Joseph Zhao</p>
+</footer>
+
+<script src="../../main.js" defer></script>
+</body>
+</html>

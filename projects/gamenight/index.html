@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Game Night · Joseph Zhao</title>
+<meta name="description" content="A free party-game hub. Share a four-letter room code, everyone plays from their phone, and the room can go up on a TV." />
+<meta property="og:title" content="Game Night · Joseph Zhao" />
+<meta property="og:description" content="A free party-game hub. Share a four-letter room code, everyone plays from their phone, and the room can go up on a TV." />
+<meta property="og:image" content="https://josephzhao20.github.io/img/gamenight.jpg" />
+<meta property="og:url" content="https://josephzhao20.github.io/projects/gamenight/" />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:," />
+<meta name="theme-color" content="#FBF6EE" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,500&family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../styles.css" />
+<script>document.documentElement.className = 'js'; setTimeout(function () { var h = document.documentElement; if (!h.classList.contains('ready')) h.className = 'no-js'; }, 3000);</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../../">Joseph Zhao</a>
+  <nav aria-label="Main">
+    <a href="../../#projects">Projects</a>
+    <a href="../../#tools">Tools</a>
+    <a href="../../#about">About</a>
+  </nav>
+</header>
+
+<main id="main" class="case wrap">
+  <a class="back" href="../../#project-gamenight"><span aria-hidden="true">←</span> All projects</a>
+
+  <header class="case-head reveal">
+    <p class="kicker">Personal project · Live</p>
+    <h1>Game Night</h1>
+    <p class="lede">A free party-game hub. Share a four-letter room code, everyone plays from their phone, and the room can go up on a TV.</p>
+  </header>
+
+  <figure class="frame case-frame reveal"><video src="../../video/gamenight.mp4" poster="../../img/gamenight.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="Demo: four friends play a round of Punchline, shown on the TV screen"></video></figure>
+
+  <div class="case-grid">
+    <article class="case-body">
+      <section class="reveal" aria-labelledby="problem-h">
+        <h2 id="problem-h">The problem</h2>
+      <p>Playing party games online usually means someone buys a game and everyone squints at one shared screen. I wanted something free that a group could start in seconds with only their phones.</p>
+      </section>
+      <section class="reveal" aria-labelledby="features-h">
+        <h2 id="features-h">What it does</h2>
+        <ul class="points">
+        <li><strong>Rooms.</strong> Make a room and share its four-letter code or QR code. Friends join from any phone browser, with no app or account.</li>
+        <li><strong>Spectrum.</strong> One player sees a hidden spot on a dial and gives a clue; everyone else turns the needle to find it.</li>
+        <li><strong>Tug of Words.</strong> Two players take turns naming things in a category against a five-second clock, and faster answers pull the rope harder.</li>
+        <li><strong>Punchline.</strong> Everyone writes answers to fill-in-the-blank prompts, then votes on anonymous head-to-heads.</li>
+        <li><strong>Know-It-All and Forehead Guess.</strong> A fast-typing game, and a hold-it-to-your-forehead guessing game with act-it-out decks.</li>
+        <li><strong>TV mode.</strong> Any screen with a browser shows the code, the join QR code and every game, big. Up to four screens can watch one room while phones stay the controllers.</li>
+        </ul>
+      </section>
+      <section class="reveal" aria-labelledby="build-h">
+        <h2 id="build-h">How it's built</h2>
+        <ul class="points">
+        <li>One Node server (Express and Socket.IO) holds every room&#x27;s state. Phones and TVs connect over websockets.</li>
+        <li>React and Vite on the client, TypeScript throughout, with types shared between client and server and messages validated with Zod.</li>
+        <li>Each game is a self-contained module: a rules engine on the server and its screens on the client, registered in one place. Hidden information, like Spectrum&#x27;s target, stays on the server until it is revealed.</li>
+        <li>Tested with Vitest. Hosted on Render&#x27;s free plan, and every push to main redeploys it.</li>
+        </ul>
+      </section>
+    </article>
+
+    <aside class="specs reveal" aria-labelledby="specs-h">
+      <div class="specs-card">
+        <h2 id="specs-h">Specs</h2>
+        <dl>
+          <div><dt>Type</dt><dd>Personal project</dd></div>
+          <div><dt>Status</dt><dd>Live (free server)</dd></div>
+          <div><dt>Built</dt><dd>Nov – Dec 2026</dd></div>
+          <div><dt>Stack</dt><dd>React 18, Vite, TypeScript, Node, Express, Socket.IO, Zod</dd></div>
+          <div><dt>Hosting</dt><dd>Render</dd></div>
+          <div><dt>Testing</dt><dd>Vitest</dd></div>
+        </dl>
+        <a class="visit" href="https://game-night-2o6d.onrender.com" target="_blank" rel="noopener">Play Game Night <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+        <p class="note">Runs on a free server, so the first visit can take up to a minute to wake up.</p>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="case-next" aria-label="More projects">
+    <a href="../hunt/"><span class="dir"><span aria-hidden="true">←</span> Previous</span><span class="title">More 2 the Hunt</span></a>
+    <a href="../pinsight/"><span class="dir">Next <span aria-hidden="true">→</span></span><span class="title">PinSight</span></a>
+  </nav>
+</main>
+
+<footer class="footer case-footer wrap">
+  <p class="fine">© <span id="yr">2026</span> Joseph Zhao</p>
+</footer>
+
+<script src="../../main.js" defer></script>
+</body>
+</html>

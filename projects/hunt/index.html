@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>More 2 the Hunt · Joseph Zhao</title>
+<meta name="description" content="The online store and episode hub for the More 2 the Hunt bowhunting series. The business sells through it today." />
+<meta property="og:title" content="More 2 the Hunt · Joseph Zhao" />
+<meta property="og:description" content="The online store and episode hub for the More 2 the Hunt bowhunting series. The business sells through it today." />
+<meta property="og:image" content="https://josephzhao20.github.io/img/hunt.jpg" />
+<meta property="og:url" content="https://josephzhao20.github.io/projects/hunt/" />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:," />
+<meta name="theme-color" content="#FBF6EE" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,500&family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../styles.css" />
+<script>document.documentElement.className = 'js'; setTimeout(function () { var h = document.documentElement; if (!h.classList.contains('ready')) h.className = 'no-js'; }, 3000);</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../../">Joseph Zhao</a>
+  <nav aria-label="Main">
+    <a href="../../#projects">Projects</a>
+    <a href="../../#tools">Tools</a>
+    <a href="../../#about">About</a>
+  </nav>
+</header>
+
+<main id="main" class="case wrap">
+  <a class="back" href="../../#project-hunt"><span aria-hidden="true">←</span> All projects</a>
+
+  <header class="case-head reveal">
+    <p class="kicker">Client site · Live store</p>
+    <h1>More 2 the Hunt</h1>
+    <p class="lede">The online store and episode hub for the More 2 the Hunt bowhunting series. The business sells through it today.</p>
+  </header>
+
+  <figure class="frame case-frame reveal"><video src="../../video/hunt.mp4" poster="../../img/hunt.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="Demo: an episode page with its gear, instant search, color and size picking, and adding to the cart"></video></figure>
+
+  <div class="case-grid">
+    <article class="case-body">
+      <section class="reveal" aria-labelledby="problem-h">
+        <h2 id="problem-h">The problem</h2>
+      <p>More 2 the Hunt is a bowhunting series on YouTube. The owner wanted one place where fans could watch every episode and buy the show&#x27;s apparel, instead of a separate website and store.</p>
+      </section>
+      <section class="reveal" aria-labelledby="features-h">
+        <h2 id="features-h">What it does</h2>
+        <ul class="points">
+        <li><strong>Shop.</strong> Products, collections and the cart come live from Shopify, so a change in Shopify admin shows up right away. Checkout runs on Shopify's own secure checkout.</li>
+        <li><strong>Watch.</strong> A page for every episode, built from an archive plus the channel's public feed, so new uploads appear on their own. Each episode page links to gear from the channel.</li>
+        <li><strong>Shopping details.</strong> Search that answers as you type, color swatches that swap in that color's photos, sold-out sizes crossed off, and a cart that tracks how close you are to free shipping.</li>
+        <li><strong>Owner preview.</strong> Before launch the owner could browse the real store through a private link while everyone else saw a Coming Soon page.</li>
+        <li><strong>A built-in photo test.</strong> The site can show two photo orders to different visitors and compare add-to-cart rates in Vercel Analytics.</li>
+        </ul>
+      </section>
+      <section class="reveal" aria-labelledby="build-h">
+        <h2 id="build-h">How it's built</h2>
+        <ul class="points">
+        <li>Next.js 16 (App Router), React 19, TypeScript and Tailwind 4, hosted on Vercel.</li>
+        <li>Headless Shopify through the Storefront API. A Shopify webhook refreshes the catalog cache when products change.</li>
+        <li>Structured data (JSON-LD), a sitemap and an llms.txt, so search engines and AI assistants can read the store accurately.</li>
+        <li>Unit tests for the core logic, plus Playwright tests of the buying flow, search and an accessibility (WCAG 2.1 AA) scan at phone and desktop sizes.</li>
+        </ul>
+      </section>
+    </article>
+
+    <aside class="specs reveal" aria-labelledby="specs-h">
+      <div class="specs-card">
+        <h2 id="specs-h">Specs</h2>
+        <dl>
+          <div><dt>Type</dt><dd>Client site</dd></div>
+          <div><dt>Status</dt><dd>Live at shop.more2thehunt.com</dd></div>
+          <div><dt>Built</dt><dd>Jun 2026 – present</dd></div>
+          <div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Tailwind 4</dd></div>
+          <div><dt>Commerce</dt><dd>Shopify Storefront API (headless)</dd></div>
+          <div><dt>Hosting</dt><dd>Vercel</dd></div>
+          <div><dt>Testing</dt><dd>Node test runner, Playwright, axe</dd></div>
+        </dl>
+        <a class="visit" href="https://shop.more2thehunt.com" target="_blank" rel="noopener">Visit the shop <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="case-next" aria-label="More projects">
+    <a href="../charcounts/"><span class="dir"><span aria-hidden="true">←</span> Previous</span><span class="title">Character Counts</span></a>
+    <a href="../gamenight/"><span class="dir">Next <span aria-hidden="true">→</span></span><span class="title">Game Night</span></a>
+  </nav>
+</main>
+
+<footer class="footer case-footer wrap">
+  <p class="fine">© <span id="yr">2026</span> Joseph Zhao</p>
+</footer>
+
+<script src="../../main.js" defer></script>
+</body>
+</html>

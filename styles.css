@@ -97,6 +97,46 @@ a.tool:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 .btn:hover { background: var(--ink); color: var(--cream); }
 .fine { margin: 48px 0 0; color: var(--muted); font-size: 14px; }
 
+/* "read more" link on homepage cards */
+.more { display: inline-flex; align-items: center; gap: .35em; margin: 26px 0 0 18px; min-height: 46px; font-weight: 600; color: var(--rust-dark); text-underline-offset: 4px; }
+.more:hover { color: var(--ink); }
+
+/* project case-study pages (site/projects/<slug>/) */
+.case { padding: 24px 0 40px; }
+.back { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; font-weight: 600; font-size: 14px; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--rust); }
+.case-head { max-width: 760px; margin: 24px 0 40px; }
+.case-head h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -.02em; }
+.lede { font-size: 20px; color: var(--muted); margin: 18px 0 0; }
+.case-frame { margin-bottom: 72px; }
+.case-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; }
+.case-body section + section { margin-top: 56px; }
+.case-body h2 { font-size: clamp(24px, 2.6vw, 30px); }
+.case-body h2::after { content: ""; display: block; width: 32px; height: 3px; margin-top: 12px; border-radius: 2px; background: var(--rust); }
+.case-body p { font-size: 18px; max-width: 38em; margin: 20px 0 0; }
+.points { margin: 20px 0 0; padding: 0; list-style: none; max-width: 40em; }
+.points li { position: relative; padding: 14px 0 14px 22px; border-top: 1px solid var(--line); color: var(--muted); }
+.points li:last-child { border-bottom: 1px solid var(--line); }
+.points li::before { content: ""; position: absolute; left: 2px; top: 25px; width: 7px; height: 7px; border-radius: 50%; background: var(--rust); }
+.points strong { color: var(--ink); font-weight: 600; }
+.specs { position: sticky; top: 88px; }
+.specs-card { padding: 28px; border-radius: 18px; background: var(--peach); }
+.specs h2 { font: 600 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--rust); }
+.specs dl { margin: 14px 0 0; }
+.specs dl div { padding: 12px 0; border-top: 1px solid var(--line); }
+.specs dt { font: 600 11px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.specs dd { margin: 4px 0 0; font-size: 15px; }
+.specs .visit { margin-top: 18px; }
+.specs .note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.case-next { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 104px; padding-top: 32px; border-top: 1px solid var(--line); }
+.case-next a { display: flex; flex-direction: column; gap: 6px; padding: 20px 24px; border-radius: 14px; background: var(--cream-2); text-decoration: none; transition: background-color .15s; }
+.case-next a:last-child { text-align: right; }
+.case-next a:hover { background: var(--peach); }
+.case-next .dir { font: 600 12px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.case-next .title { font: 600 22px/1.2 var(--serif); }
+.case-footer { padding: 32px 0 48px; }
+.case-footer .fine { margin: 0; }
+
 /* reveal on scroll (only when main.js is running; .no-js shows everything) */
 .js .reveal { opacity: 0; translate: 0 16px; transition: opacity .5s ease, translate .5s ease, transform .2s ease, box-shadow .2s ease; }
 .js .reveal.in { opacity: 1; translate: none; }
@@ -110,6 +150,9 @@ a.tool:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
   .project:nth-of-type(even) .frame { order: 0; }
   .project.featured { padding: 28px; }
   .tool-grid { grid-template-columns: 1fr; }
+  .case-grid { grid-template-columns: 1fr; gap: 48px; }
+  .specs { position: static; }
+  .case-frame { margin-bottom: 56px; }
 }
 @media (max-width: 560px) {
   .wrap { width: calc(100% - 40px); }
@@ -125,6 +168,10 @@ a.tool:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
   .stats li:first-child { padding-left: 0; }
   .num { font-size: 36px; }
   .project.featured { padding: 20px; border-radius: 18px; }
+  .more { margin-left: 0; display: flex; }
+  .lede, .case-body p { font-size: 17px; }
+  .case-next { grid-template-columns: 1fr; margin-top: 72px; }
+  .case-next a:last-child { text-align: left; }
 }
 @media (max-width: 400px) {
   .wrap { width: calc(100% - 32px); }
