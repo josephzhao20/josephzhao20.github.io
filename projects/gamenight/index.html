@@ -40,7 +40,11 @@
     <p class="lede">A free party-game hub. Share a four-letter room code, everyone plays from their phone, and the room can go up on a TV.</p>
   </header>
 
-  <figure class="frame case-frame reveal"><video src="../../video/gamenight.mp4" poster="../../img/gamenight.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="Demo: four friends play a round of Punchline, shown on the TV screen"></video></figure>
+  <div class="media case-media reveal" data-view="mobile">
+    <div class="view-toggle" role="group" aria-label="Game Night demo view"><button type="button" data-show="desktop" aria-pressed="false">Desktop</button><button type="button" data-show="mobile" aria-pressed="true">Mobile</button></div>
+    <figure class="frame" data-shot="desktop"><video src="../../video/gamenight.mp4" poster="../../img/gamenight.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="Demo: four friends play a round of Punchline, shown on the TV screen"></video></figure>
+    <figure class="phone" data-shot="mobile"><video src="../../video/gamenight-mobile.mp4" poster="../../img/gamenight-mobile.jpg" width="540" height="1168" muted loop playsinline preload="none" aria-label="Phone demo: joining a room with its code, writing answers and voting in Punchline"></video></figure>
+  </div>
 
   <div class="case-grid">
     <article class="case-body">

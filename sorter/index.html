@@ -37,11 +37,11 @@
   header {
     background: var(--primary);
     color: white;
-    padding: 0 2rem;
+    padding: 12px 2rem;
     display: flex;
     align-items: center;
     gap: 1rem;
-    height: 72px;
+    min-height: 72px;
     border-bottom: 4px solid var(--accent-bright);
   }
 
@@ -135,7 +135,7 @@
     gap: 1rem;
   }
 
-  @media (max-width: 580px) { .settings-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 580px) { .settings-grid { grid-template-columns: 1fr 1fr; } header { padding: 14px 1.25rem; } header h1 { font-size: 1.5rem; } }
 
   .field label {
     display: block;

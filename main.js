@@ -35,7 +35,7 @@
 
   // Demo videos play while on screen and pause when scrolled away. With reduced motion they stay
   // still on their poster frame and get controls, so nothing moves unless the visitor asks.
-  const videos = document.querySelectorAll('.frame video');
+  const videos = document.querySelectorAll('.media video');
   if (reduce || !('IntersectionObserver' in window)) {
     videos.forEach(v => { v.controls = true; });
   } else {
@@ -48,6 +48,16 @@
     }, { threshold: 0.35 });
     videos.forEach(v => vio.observe(v));
   }
+
+  // Desktop / Mobile switch on each demo. CSS shows the view named by data-view; the hidden
+  // video drops out of view, so the observer above pauses it and plays the one now showing.
+  document.querySelectorAll('.media').forEach(media => {
+    const buttons = media.querySelectorAll('.view-toggle button');
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      media.dataset.view = btn.dataset.show;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    }));
+  });
 
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();

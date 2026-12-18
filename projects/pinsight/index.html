@@ -40,7 +40,11 @@
     <p class="lede">Take a photo of the bowling alley&#x27;s scoreboard, and PinSight scores the game, files it and adds it to your stats.</p>
   </header>
 
-  <figure class="frame case-frame reveal"><video src="../../video/pinsight.mp4" poster="../../img/pinsight.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="Demo: the PinSight home screen, scoreboard scan, game history and stats chart"></video></figure>
+  <div class="media case-media reveal" data-view="mobile">
+    <div class="view-toggle" role="group" aria-label="PinSight demo view"><button type="button" data-show="desktop" aria-pressed="false">Desktop</button><button type="button" data-show="mobile" aria-pressed="true">Mobile</button></div>
+    <figure class="frame" data-shot="desktop"><video src="../../video/pinsight.mp4" poster="../../img/pinsight.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="Demo: the PinSight home screen, scoreboard scan, game history and stats chart"></video></figure>
+    <figure class="phone" data-shot="mobile"><video src="../../video/pinsight-mobile.mp4" poster="../../img/pinsight-mobile.jpg" width="540" height="1168" muted loop playsinline preload="none" aria-label="Phone demo: the PinSight home screen, scoreboard scan, game history and stats chart"></video></figure>
+  </div>
 
   <div class="case-grid">
     <article class="case-body">
