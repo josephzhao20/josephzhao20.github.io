@@ -42,7 +42,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; lett
 .collage .c2 { right: 0; top: 0; transform: rotate(3deg); z-index: 2; }
 .collage .c3 { left: 14%; bottom: 0; transform: rotate(-1deg); z-index: 3; }
 .kicker { font: 600 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--rust); margin: 0 0 16px; }
-.hero h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.05; }
+.hero h1 { font-size: clamp(44px, 6.5vw, 80px); line-height: 1; letter-spacing: -.02em; }
 .hero h1 em, .about-end em { color: var(--rust); font-weight: 500; }
 .hero-sub { color: var(--muted); font-size: 18px; max-width: 34em; margin: 20px 0 0; }
 .stats { list-style: none; display: flex; flex-wrap: wrap; margin: 28px 0 0; padding: 24px 0 0; border-top: 1px solid var(--line); }
